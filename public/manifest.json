@@ -1,0 +1,23 @@
+{
+  "short_name": "Nasfi Academy",
+  "name": "Nasfi Digital Academy - نسفی ڈیجیٹل اکیڈمی",
+  "description": "قاری محمد سلیم نسفی صاحب کی آفیشل دینی و علمی ایپ",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/512/quran.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://img.icons8.com/color/192/quran.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "display": "standalone",
+  "orientation": "portrait"
+}

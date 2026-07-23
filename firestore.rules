@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Global Safety Net - default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Authentication & Authorization Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Checking if the user is a verified administrator
+    function isAdmin() {
+      return isSignedIn() && (
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.admin == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == "saleemnasfe1@gmail.com" ||
+        request.auth.token.email == "saleemnasfe100@gmail.com"
+      );
+    }
+
+    // Document ID validation to prevent poisoning attacks
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // ==========================================
+    // 3. Digital Academy Content (Public Viewable)
+    // ==========================================
+
+    // Syllabus Coursework Lessons
+    match /lessons/{lessonId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // PDF Ebooks Catalog
+    match /books/{bookId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Quizzes Database
+    match /quizzes/{quizId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Academy Mobile Apps
+    match /apps/{appId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Subject/Academy Departments
+    match /subjects/{subjectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Class Levels/Levels metadata
+    match /classes/{classId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Academic Notes and Worksheets (MCQs, short questions, long notes, translation worksheets)
+    match /academicNotes/{noteId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Bayanat / Audio lectures catalog
+    match /bayanat/{bayanId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Custom Built Interactive HTML Tools
+    match /customTools/{toolId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Media & Video Lecture Streams
+    match /videos/{videoId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Announcements / Push Live Notifications
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ==========================================
+    // 4. Quranic & Daily Supplication Archives
+    // ==========================================
+
+    // Quranic Words Vocabulary Engine
+    match /quranicWords/{wordId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Tajweed Rules and Pronunciation Guide Samples
+    match /tajweedSamples/{sampleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Quranic Sentences & Word-by-Word Grammatical Analysis
+    match /quranicSentences/{sentenceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Daily Wazaif & Tasbeeh Supplications
+    match /wazaif/{wazifaId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Daily Masnoon Duas (روزمرہ مسنون دعائیں)
+    match /dailyDuas/{duaId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Daily Hadith Wisdom (منتخب احادیثِ مبارکہ)
+    match /dailyHadiths/{hadithId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ==========================================
+    // 5. Interactions, Enquiries, System Admin Roles
+    // ==========================================
+
+    // Contact messages submitted by users/students
+    match /messages/{messageId} {
+      allow create: if true;                                    // Anyone can submit the contact form
+      allow read, update, delete: if isAdmin();                 // Only administrators can manage messages
+    }
+
+    // Course/Access activation purchases requests
+    match /purchases/{purchaseId} {
+      allow create: if true;                                    // Anyone can request activation/send invoice
+      allow read: if isAdmin() || (isSignedIn() && (resource.data.userEmail == request.auth.token.email || resource.data.userId == request.auth.token.email));
+      allow update, delete: if isAdmin();                         // Admins manage state lifecycle
+    }
+
+    // Dynamic Admin Role Settings mapping
+    match /admins/{adminId} {
+      allow read: if isSignedIn();                              // Signed-in users can verify role status
+      allow write: if isAdmin();                                // Only root superadmins can alter roles
+    }
+
+    // User profiles collection
+    match /users/{userId} {
+      allow read: if isSignedIn();                              // Any signed-in user can check user roles/profiles
+      allow create, update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Comments & Discussion
+    match /comments/{commentId} {
+      allow read: if true;                                      // Publicly readable
+      allow create: if isSignedIn();                            // Only registered/signed-in users can comment
+      allow update, delete: if isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Nasfi Digital Academy",
+  "description": "A comprehensive multilingual educational platform for Quran, Arabic Grammar, Urdu, Mathematics, Physics, and quizzes, built by Qari Muhammad Saleem Nasfi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

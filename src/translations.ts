@@ -1,0 +1,445 @@
+import { Language } from './types';
+
+export const languageMeta: Record<Language, { label: string; dir: 'rtl' | 'ltr'; fontClass: string }> = {
+  ur: { label: 'اردو', dir: 'rtl', fontClass: 'font-urdu' },
+  ar: { label: 'العربية', dir: 'rtl', fontClass: 'font-arabic' },
+  en: { label: 'English', dir: 'ltr', fontClass: 'font-sans' },
+};
+
+export const translations: Record<Language, Record<string, string>> = {
+  ur: {
+    app_name: 'نسفی ڈیجیٹل اکیڈمی',
+    tagline: 'قرآن مجید، عربی گرامر، اردو، ریاضی اور فزکس کی تعلیم کا بہترین آن لائن مرکز',
+    owner_name: 'قاری محمد سلیم نسفی',
+    owner_role: 'کالج ٹیچر، مدرسہ استاد، امام و خطیب، یوٹیوب کریٹر اور ایپ ڈویلپر',
+    owner_bio: 'قاری محمد سلیم نسفی گزشتہ پندرہ سالوں سے تدریسی خدمات انجام دے رہے ہیں۔ وہ عصری اور دینی علوم کا ایک خوبصورت امتزاج پیش کرتے ہیں، اور یوٹیوب چینل "آؤ کچھ سیکھیں" کے ذریعے ہزاروں طلبہ کی رہنمائی فرما رہے ہیں۔',
+    
+    // Navbar
+    nav_home: 'ہوم پیج',
+    nav_quran: 'قرآن اکیڈمی',
+    nav_arabic: 'عربی گرامر',
+    nav_urdu: 'اردو اکیڈمی',
+    nav_math: 'ریاضی (Math)',
+    nav_physics: 'فزکس (Physics)',
+    nav_pdfs: 'پی ڈی ایف لائبریری',
+    nav_videos: 'ویڈیو لیکچرز',
+    nav_apps: 'موبائل ایپس',
+    nav_quizzes: 'آن لائن کوئز',
+    nav_about: 'ہمارے بارے میں',
+    nav_notes: 'تعلیمی نوٹس',
+    nav_contact: 'رابطہ کریں',
+    nav_admin: 'ایڈمن پینل',
+    nav_resolver: 'رہنمائے ترجمہ و ترکیب',
+
+    // Hero Section / Quick Buttons
+    explore_lessons: 'اسباق دیکھیں',
+    solve_quizzes: 'کوئز دیں',
+    whatsapp_chat: 'واٹس ایپ پر رابطہ',
+    youtube_channel: 'یوٹیوب چینل',
+    subscribers: 'سبسکرائبرز',
+    pdf_downloads: 'ڈاؤن لوڈز',
+    enrolled_students: 'فعال طلبہ',
+    active_quizzes_count: 'کامیاب کوئزز',
+
+    // Dashboard
+    student_dashboard: 'طالب علم کا ڈیش بورڈ',
+    welcome_back: 'خوش آمدید،',
+    quiz_history: 'کوئز کی تاریخ',
+    bookmarks: 'محفوظ کردہ اسباق',
+    score: 'اسکور',
+    percentage: 'فیصد',
+    date: 'تاریخ',
+    no_history: 'آپ نے ابھی تک کوئی کوئز حل نہیں کیا۔ نیچے دیے گئے کسی بھی کوئز کو حل کرنا شروع کریں!',
+    no_bookmarks: 'آپ کا کوئی محفوظ کردہ سبق نہیں ہے۔ اسباق پڑھتے ہوئے اسٹار آئیکن پر کلک کر کے انہیں محفوظ کر سکتے ہیں۔',
+
+    // Login/Auth
+    login: 'لاگ ان کریں',
+    logout: 'لاگ آؤٹ',
+    email: 'ای میل',
+    password: 'پاس ورڈ',
+    login_required_quiz: 'کوئز حل کرنے اور رزلٹ محفوظ کرنے کے لیے لاگ ان کرنا ضروری ہے۔',
+    guest_login: 'بطور مہمان ٹیسٹ کریں',
+    admin_login: 'ایڈمن لاگ ان',
+    student_login: 'طالب علم لاگ ان',
+    switch_role: 'رول تبدیل کریں',
+
+    // Quran Section
+    quran_lessons: 'قرآنی اسباق',
+    tafseer_lessons: 'تفسیر القرآن',
+    surah_wise: 'سورت وار اسباق',
+    search_quran: 'قرآنی علوم میں تلاش کریں...',
+    tajweed_rules: 'قواعد تجوید',
+
+    // Arabic Section
+    nahw_rules: 'علم النحو',
+    sarf_rules: 'علم الصرف',
+    arabic_exercises: 'عربی مشقیں',
+    alamate_nahwiyyah: 'علامات نحویہ',
+    search_arabic: 'عربی گرامر تلاش کریں...',
+
+    // General Section Card/Buttons
+    search: 'تلاش کریں...',
+    categories: 'اقسام',
+    lessons: 'اسباق',
+    video_lectures: 'ویڈیو اسباق',
+    pdf_notes: 'پی ڈی ایف نوٹس',
+    exercises: 'حل طلب مشقیں',
+    mcqs: 'کثیر الانتخابی سوالات (MCQs)',
+    start_test: 'ٹیسٹ شروع کریں',
+    back_to_academies: 'اکاڈمیوں کی طرف واپس',
+    author: 'مصنف',
+    views: 'مناظر',
+    created_at: 'شائع شدہ',
+
+    // PDF Library
+    pdf_library_title: 'اسلامی و تعلیمی پی ڈی ایف لائبریری',
+    search_pdf: 'کتاب کا نام یا مصنف درج کریں...',
+    download_pdf: 'ڈاؤن لوڈ کریں',
+    view_online: 'آن لائن پڑھیں',
+    pdf_size: 'سائز',
+    pdf_pages: 'صفحات',
+    download_success: 'کتاب ڈاؤن لوڈ ہو رہی ہے۔ نیچے کاؤنٹر میں اضافہ ہو چکا ہے!',
+    favorite_pdfs: 'پسندیدہ کتب',
+
+    // Apps Section
+    featured_apps: 'قاری نسفی کی تیار کردہ موبائل ایپس',
+    download_apk: 'ڈاؤن لوڈ APK',
+    app_version: 'ورژن',
+    release_notes: 'اپڈیٹ کی معلومات',
+    screenshots: 'ایپ کی جھلکیاں',
+
+    // Video Section
+    youtube_integration: 'یوٹیوب ویڈیو لیکچرز',
+    playlist_categories: 'پلے لسٹ کی اقسام',
+    recent_videos: 'حالیہ ویڈیوز',
+    view_full_youtube: 'یوٹیوب چینل پر جائیں',
+
+    // Quiz System
+    online_quiz_title: 'آن لائن تعلیمی کوئز سسٹم',
+    quiz_instructions: 'ہر سوال کا جواب دینے کے لیے 20 سیکنڈ کا وقت ہوگا۔ خودکار طریقے سے اگلا سوال آئے گا۔',
+    time_left: 'باقی وقت',
+    seconds: 'سیکنڈ',
+    question: 'سوال',
+    correct_answers: 'درست جوابات',
+    wrong_answers: 'غلط جوابات',
+    quiz_results: 'ٹیسٹ کا نتیجہ',
+    restart_quiz: 'دوبارہ کوشش کریں',
+    leaderboard: 'لیڈر بورڈ (فعال طلبہ)',
+    rank: 'رتبہ',
+    student_name: 'طالب علم کا نام',
+    points: 'پوائنٹس',
+    quiz_completed: 'مبارک ہو! آپ نے کامیابی سے کوئز مکمل کر لیا ہے۔',
+
+    // Contact
+    contact_us: 'ہم سے رابطہ کریں',
+    send_message: 'پیغام بھیجیں',
+    message_sent_success: 'شکریہ! آپ کا پیغام قاری محمد سلیم نسفی صاحب کو موصول ہو چکا ہے۔ واٹس ایپ بٹن سے بھی فون پر رابطہ قائم کر سکتے ہیں۔',
+    your_name: 'آپ کا نام',
+    your_message: 'مفصل پیغام',
+    phone_no: 'فون نمبر / واٹس ایپ',
+    office_address: 'سرکاری ڈگری کالج، نسفی ہاؤس',
+
+    // Admin Panel
+    admin_dashboard: 'سپر ایڈمن کنٹرول ڈیش بورڈ',
+    manage_lessons: 'اسباق کی مینجمنٹ',
+    manage_pdfs: 'پی ڈی ایف کی مینجمنٹ',
+    manage_videos: 'ویڈیوز کی مینجمنٹ',
+    manage_apps: 'ایپس کی مینجمنٹ',
+    manage_quizzes: 'کوئز کی مینجمنٹ',
+    add_new: 'نیا آئٹم شامل کریں',
+    edit: 'ترمیم کریں',
+    delete: 'حذف کریں',
+    admin_success: 'آئٹم کامیابی سے محفوظ ہو گیا!',
+    admin_delete_confirm: 'کیا آپ واقعی اس آئٹم کو حذف کرنا چاہتے ہیں؟',
+  },
+  ar: {
+    app_name: 'أكاديمية النسفي الرقمية',
+    tagline: 'المركز الرائد لتعليم القرآن الكريم، قواعد اللغة العربية، الأردية، الرياضيات، والفيزياء',
+    owner_name: 'القاري محمد سليم النسفي',
+    owner_role: 'مدرس كلي، أستاذ مدرسة، إمام وخطيب، صانع محتوى تعليمي، ومطور تطبيقات الهاتف المعمور',
+    owner_bio: 'يقدم القاري محمد سليم النسفي دمجاً جميلاً بين العلوم العصرية والدينية منذ 15 عاماً، ولديه قناة يوتيوب شهيرة لتعليم الطلاب "تعالوا نتعلم شيئاً".',
+    
+    // Navbar
+    nav_home: 'الرئيسية',
+    nav_quran: 'أكاديمية القرآن',
+    nav_arabic: 'قواعد العربية',
+    nav_urdu: 'أكاديمية الأردية',
+    nav_math: 'الرياضيات',
+    nav_physics: 'الفيزياء',
+    nav_pdfs: 'مكتبة PDF',
+    nav_videos: 'محاضرات الفيديو',
+    nav_apps: 'تطبيقات الهاتف',
+    nav_quizzes: 'الاختبارات الإلكترونية',
+    nav_about: 'من نحن',
+    nav_notes: 'المذكرات الدراسية',
+    nav_contact: 'اتصل بنا',
+    nav_admin: 'لوحة التحكم',
+    nav_resolver: 'دليل الإعراب والترجمة',
+
+    // Hero Section
+    explore_lessons: 'استكشف الدروس',
+    solve_quizzes: 'ابدأ الاختبار',
+    whatsapp_chat: 'تواصل عبر واتساب',
+    youtube_channel: 'قناة اليوتيوب',
+    subscribers: 'المشتركين',
+    pdf_downloads: 'التحميلات',
+    enrolled_students: 'الطلاب المسجلين',
+    active_quizzes_count: 'الاختبارات المكتملة',
+
+    // Dashboard
+    student_dashboard: 'لوحة تحكم الطالب',
+    welcome_back: 'مرحباً بعودتك،',
+    quiz_history: 'سجل الاختبارات',
+    bookmarks: 'الدروس المحفوظة',
+    score: 'الدرجة',
+    percentage: 'النسبة',
+    date: 'التاريخ',
+    no_history: 'لم تقم بإجراء أي اختبار حتى الآن. ابدأ بحل الاختبارات أدناه!',
+    no_bookmarks: 'لا توجد دروس محفوظة حالياً. اضغط على أيقونة النجمة في الدروس لحفظها.',
+
+    // Login/Auth
+    login: 'تسجيل الدخول',
+    logout: 'تسجيل الخروج',
+    email: 'البريد الإلكتروني',
+    password: 'كلمة المرور',
+    login_required_quiz: 'يجب تسجيل الدخول لحفظ النتائج والمشاركة في الاختبارات.',
+    guest_login: 'دخول كضيف',
+    admin_login: 'دخول الإدارة',
+    student_login: 'دخول الطالب',
+    switch_role: 'تغيير الحساب',
+
+    // Quran Section
+    quran_lessons: 'دروس القرآن',
+    tafseer_lessons: 'تفسير القرآن',
+    surah_wise: 'الدروس حسب السورة',
+    search_quran: 'البحث في علوم القرآن...',
+    tajweed_rules: 'أحكام التجويد',
+
+    // Arabic Section
+    nahw_rules: 'علم النحو',
+    sarf_rules: 'علم الصرف',
+    arabic_exercises: 'التمارين العربية',
+    alamate_nahwiyyah: 'العلامات النحوية',
+    search_arabic: 'البحث في قواعد العربية...',
+
+    // General
+    search: 'بحث...',
+    categories: 'التصنيفات',
+    lessons: 'الدروس',
+    video_lectures: 'الفيديوهات التعليمية',
+    pdf_notes: 'مذكرات PDF',
+    exercises: 'التمارين',
+    mcqs: 'أسئلة متعددة الاختيارات',
+    start_test: 'بدء الاختبار',
+    back_to_academies: 'العودة للأكاديميات',
+    author: 'المؤلف',
+    views: 'المشاهدات',
+    created_at: 'نشر في',
+
+    // PDF Library
+    pdf_library_title: 'مكتبة الكتب الإسلامية والتعليمية PDF',
+    search_pdf: 'البحث باسم الكتاب أو المؤلف...',
+    download_pdf: 'تحميل PDF',
+    view_online: 'قراءة أونلاين',
+    pdf_size: 'الحجم',
+    pdf_pages: 'الصفحات',
+    download_success: 'يجري تحميل الكتاب الآن، وتم تحديث عداد التحميلات!',
+    favorite_pdfs: 'الكتب المفضلة',
+
+    // Apps Section
+    featured_apps: 'تطبيقات الهاتف المطورة بواسطة القاري النسفي',
+    download_apk: 'تحميل APK',
+    app_version: 'الإصدار',
+    release_notes: 'ملاحظات الإصدار',
+    screenshots: 'لقطات من التطبيق',
+
+    // Video Section
+    youtube_integration: 'محاضرات الفيديو على يوتيوب',
+    playlist_categories: 'أقسام قوائم التشغيل',
+    recent_videos: 'أحدث الفيديوهات',
+    view_full_youtube: 'زيارة القناة الرسمية',
+
+    // Quiz System
+    online_quiz_title: 'نظام الاختبارات التعليمية التفاعلية',
+    quiz_instructions: 'لديك 20 ثانية للإجابة على كل سؤال، وسيتم الانتقال للسؤال التالي تلقائياً.',
+    time_left: 'الوقت المتبقي',
+    seconds: 'ثواني',
+    question: 'السؤال',
+    correct_answers: 'الإجابات الصحيحة',
+    wrong_answers: 'الإجابات الخاطئة',
+    quiz_results: 'نتائج الاختبار',
+    restart_quiz: 'إعادة المحاولة',
+    leaderboard: 'لوحة التصنيف للطلاب',
+    rank: 'الترتيب',
+    student_name: 'اسم الطالب',
+    points: 'النقاط',
+    quiz_completed: 'تهانينا! لقد أكملت الاختبار بنجاح.',
+
+    // Contact
+    contact_us: 'اتصل بنا',
+    send_message: 'إرسال الرسالة',
+    message_sent_success: 'شكرًا لك! تم إرسال رسالتك إلى القاري محمد سليم النسفي. يمكنك أيضًا التواصل الهاتفي المباشر عبر واتساب.',
+    your_name: 'الاسم الكريم',
+    your_message: 'تفاصيل الرسالة',
+    phone_no: 'الهاتف / واتساب',
+    office_address: 'كلية الحكومة الرسمية، بيت النسفي',
+
+    // Admin Panel
+    admin_dashboard: 'لوحة تحكم المشرف العام',
+    manage_lessons: 'إدارة الدروس',
+    manage_pdfs: 'إدارة الكتب الرقمية',
+    manage_videos: 'إدارة الفيديوهات',
+    manage_apps: 'إدارة التطبيقات',
+    manage_quizzes: 'إدارة الاختبارات',
+    add_new: 'إضافة جديد',
+    edit: 'تعديل',
+    delete: 'حذف',
+    admin_success: 'تم حفظ العنصر بنجاح!',
+    admin_delete_confirm: 'هل أنت متأكد من رغبتك في حذف هذا العنصر؟',
+  },
+  en: {
+    app_name: 'Nasfi Digital Academy',
+    tagline: 'Leading Center for Quran, Arabic Grammar, Urdu, Mathematics, and Physics Education',
+    owner_name: 'Qari Muhammad Saleem Nasfi',
+    owner_role: 'College Teacher, Madrasa Teacher, Imam & Khateeb, Educational Content Creator, Mobile App Developer',
+    owner_bio: 'Qari Muhammad Saleem Nasfi has been dedicated to teaching for over 15 years. He presents a beautiful blend of modern academic subjects and classical Islamic sciences, guiding thousands of students globally through his YouTube channel "Aao Kuch Sekhain".',
+    
+    // Navbar
+    nav_home: 'Home',
+    nav_quran: 'Quran Academy',
+    nav_arabic: 'Arabic Grammar',
+    nav_urdu: 'Urdu Academy',
+    nav_math: 'Mathematics',
+    nav_physics: 'Physics',
+    nav_pdfs: 'PDF Library',
+    nav_videos: 'Video Lectures',
+    nav_apps: 'My Mobile Apps',
+    nav_quizzes: 'Online Quizzes',
+    nav_about: 'About Us',
+    nav_notes: 'Academic Notes',
+    nav_contact: 'Contact Us',
+    nav_admin: 'Admin Panel',
+    nav_resolver: 'Translation & Analysis Guide',
+
+    // Hero Section
+    explore_lessons: 'Explore Lessons',
+    solve_quizzes: 'Take a Quiz',
+    whatsapp_chat: 'Contact on WhatsApp',
+    youtube_channel: 'YouTube Channel',
+    subscribers: 'Subscribers',
+    pdf_downloads: 'Downloads',
+    enrolled_students: 'Enrolled Students',
+    active_quizzes_count: 'Quizzes Cleared',
+
+    // Dashboard
+    student_dashboard: 'Student Dashboard',
+    welcome_back: 'Welcome back,',
+    quiz_history: 'Quiz History',
+    bookmarks: 'Bookmarked Lessons',
+    score: 'Score',
+    percentage: 'Percentage',
+    date: 'Date',
+    no_history: 'You have not taken any quizzes yet. Choose a quiz from below and test your knowledge!',
+    no_bookmarks: 'No bookmarked lessons yet. Click the star icon while reading lessons to add them here.',
+
+    // Login/Auth
+    login: 'Login',
+    logout: 'Logout',
+    email: 'Email Address',
+    password: 'Password',
+    login_required_quiz: 'Please log in to save your progress and access interactive quizzes.',
+    guest_login: 'Test as Guest',
+    admin_login: 'Admin Sign-In',
+    student_login: 'Student Sign-In',
+    switch_role: 'Change Account',
+
+    // Quran Section
+    quran_lessons: 'Quran Lessons',
+    tafseer_lessons: 'Tafseer Al-Quran',
+    surah_wise: 'Surah Specific',
+    search_quran: 'Search Quranic Sciences...',
+    tajweed_rules: 'Rules of Tajweed',
+
+    // Arabic Section
+    nahw_rules: 'Ilm un-Nahw (Syntax)',
+    sarf_rules: 'Ilm us-Sarf (Etymology)',
+    arabic_exercises: 'Grammar Exercises',
+    alamate_nahwiyyah: 'Syntactic Indicators',
+    search_arabic: 'Search Arabic Grammar...',
+
+    // General
+    search: 'Search...',
+    categories: 'Categories',
+    lessons: 'Lessons',
+    video_lectures: 'Video Lessons',
+    pdf_notes: 'PDF Study Guides',
+    exercises: 'Exercises',
+    mcqs: 'Multiple Choice Questions (MCQs)',
+    start_test: 'Start Test',
+    back_to_academies: 'Back to Academy Sections',
+    author: 'Author',
+    views: 'Views',
+    created_at: 'Published on',
+
+    // PDF Library
+    pdf_library_title: 'Islamic & Educational E-Book Library',
+    search_pdf: 'Enter book title, keyword or author...',
+    download_pdf: 'Download PDF',
+    view_online: 'Read Online',
+    pdf_size: 'File Size',
+    pdf_pages: 'Pages',
+    download_success: 'Book download initiated, and statistics updated successfully!',
+    favorite_pdfs: 'Bookmarked Books',
+
+    // Apps Section
+    featured_apps: 'Mobile Applications Crafted by Qari Nasfi',
+    download_apk: 'Download APK',
+    app_version: 'Version',
+    release_notes: 'Updates & Release Notes',
+    screenshots: 'App Screenshots Gallery',
+
+    // Video Section
+    youtube_integration: 'Video Lectures on YouTube',
+    playlist_categories: 'Playlist Channels',
+    recent_videos: 'Recent Lectures',
+    view_full_youtube: 'Visit Official Channel',
+
+    // Quiz System
+    online_quiz_title: 'Interactive Educational Quiz Arena',
+    quiz_instructions: 'Each question has a 20-second countdown. System auto-advances to the next question.',
+    time_left: 'Time Left',
+    seconds: 's',
+    question: 'Question',
+    correct_answers: 'Correct Answers',
+    wrong_answers: 'Wrong Answers',
+    quiz_results: 'Test Report Card',
+    restart_quiz: 'Retake Quiz',
+    leaderboard: 'Active Student Leaderboard',
+    rank: 'Rank',
+    student_name: 'Student Name',
+    points: 'Points',
+    quiz_completed: 'Congratulations! You have successfully completed the quiz session.',
+
+    // Contact
+    contact_us: 'Get in Touch',
+    send_message: 'Send Message Now',
+    message_sent_success: 'Thank you! Your message has been routed to Qari Muhammad Saleem Nasfi. You can also contact directly using WhatsApp.',
+    your_name: 'Full Name',
+    your_message: 'Detail Message',
+    phone_no: 'Phone / WhatsApp',
+    office_address: 'Govt Degree College, Nasfi House',
+
+    // Admin Panel
+    admin_dashboard: 'Super Admin Control Center',
+    manage_lessons: 'Manage Lessons',
+    manage_pdfs: 'Manage E-Books',
+    manage_videos: 'Manage Video Lectures',
+    manage_apps: 'Manage Mobile Apps',
+    manage_quizzes: 'Manage Quizzes',
+    add_new: 'Create New Entry',
+    edit: 'Edit Entry',
+    delete: 'Delete',
+    admin_success: 'Item successfully saved to system database!',
+    admin_delete_confirm: 'Are you absolutely sure you want to delete this resource?',
+  },
+};

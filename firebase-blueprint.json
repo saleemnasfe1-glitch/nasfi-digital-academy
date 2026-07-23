@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "Lesson": {
+      "title": "Academy Lesson",
+      "description": "An academy coursework lesson",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string", "enum": ["quran", "arabic", "urdu", "math", "physics"] },
+        "category": { "type": "string" },
+        "title": { "type": "object" },
+        "content": { "type": "object" },
+        "author": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "views": { "type": "number" }
+      },
+      "required": ["id", "subject", "category", "title", "content", "author"]
+    },
+    "Book": {
+      "title": "Library Book",
+      "description": "A downloadable eBook",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "object" },
+        "category": { "type": "object" },
+        "description": { "type": "object" },
+        "pdfUrl": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "pages": { "type": "number" },
+        "fileSize": { "type": "string" },
+        "author": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "pricing": { "type": "object" }
+      },
+      "required": ["id", "title", "category", "description", "pdfUrl"]
+    },
+    "Quiz": {
+      "title": "Quiz Arena",
+      "description": "An academic test exam",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "object" },
+        "subject": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "questions": { "type": "array" }
+      },
+      "required": ["id", "title", "subject", "difficulty"]
+    },
+    "Message": {
+      "title": "Contact Message",
+      "description": "A contact message sent to the academy",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["name", "email", "message", "timestamp"]
+    },
+    "Admin": {
+      "title": "System Administrator",
+      "description": "An administrator record mapping UID with permissions",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    },
+    "AppCard": {
+      "title": "Mobile App",
+      "description": "An Android Mobile App",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "object" },
+        "icon": { "type": "string" },
+        "description": { "type": "object" },
+        "apkUrl": { "type": "string" },
+        "version": { "type": "string" },
+        "releaseNotes": { "type": "array" },
+        "screenshots": { "type": "array" },
+        "downloads": { "type": "number" }
+      },
+      "required": ["id", "title", "description", "apkUrl", "version"]
+    },
+    "AcademicNote": {
+      "title": "Academic Note",
+      "description": "Long, short, or objective test review notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "enum": ["detailed", "short", "objective", "hadith", "ayat", "vocabulary"] },
+        "classLevel": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "object" },
+        "topic": { "type": "object" },
+        "content": { "type": "object" },
+        "author": { "type": "string" }
+      },
+      "required": ["id", "category", "classLevel", "subject", "title", "topic", "content", "author"]
+    },
+    "CustomTool": {
+      "title": "Custom Tool",
+      "description": "Admin created custom internal tool",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "object" },
+        "category": { "type": "object" },
+        "htmlCode": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "pricing": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "htmlCode"]
+    },
+    "Wazifa": {
+      "title": "Wazifa",
+      "description": "Supplications and Duas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "object" },
+        "arabic": { "type": "string" },
+        "translation": { "type": "object" },
+        "reference": { "type": "object" }
+      },
+      "required": ["id", "title", "arabic"]
+    },
+    "Bayan": {
+      "title": "Bayan",
+      "description": "Juma Bayan content",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "topic": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "topic", "content", "date"]
+    }
+  },
+  "firestore": {
+    "/lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Syllabus coursework lessons"
+    },
+    "/books/{bookId}": {
+      "schema": "Book",
+      "description": "PDF Ebooks metadata catalog"
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Academic quizzes database"
+    },
+    "/apps/{appId}": {
+      "schema": "AppCard",
+      "description": "Academy Mobile Apps"
+    },
+    "/academicNotes/{noteId}": {
+      "schema": "AcademicNote",
+      "description": "Academic Notes and Exercises"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Student contact messages"
+    },
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Administrator allowlist database"
+    },
+    "/customTools/{toolId}": {
+      "schema": "CustomTool",
+      "description": "Generated custom tools"
+    },
+    "/wazaif/{wazifaId}": {
+      "schema": "Wazifa",
+      "description": "Daily Wazaif"
+    },
+    "/bayanat/{bayanId}": {
+      "schema": "Bayan",
+      "description": "Juma Bayan content"
+    }
+  }
+}

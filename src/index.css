@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-urdu: "Noto Sans Arabic", "Noto Nastaliq Urdu", "Inter", sans-serif;
+  --font-arabic: "Noto Sans Arabic", "Amiri", serif;
+}
+
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    @apply !text-neutral-900 !bg-neutral-50 dark:!text-neutral-100 dark:!bg-neutral-900;
+  }
+}
+
+/* Custom Islamic and modern design utilities styled with legibility */
+.font-urdu {
+  font-family: "Noto Sans Arabic", "Noto Nastaliq Urdu", "Inter", sans-serif;
+  line-height: 1.8 !important;
+  word-spacing: 0.05em;
+}
+
+.font-arabic {
+  font-family: "Noto Sans Arabic", "Amiri", sans-serif;
+  line-height: 1.8 !important;
+}
+
+blockquote {
+  font-family: "Noto Sans Arabic", "Amiri", sans-serif;
+}
+
+/* Custom beautiful animated gradient keyframes */
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-gradient {
+  background-size: 400% 400%;
+  animation: gradientAnimation 12s ease infinite;
+}
+
+/* Beautiful, premium, slow animating background suited for scholarly, spiritual study environment */
+.bg-academy-gorgeous {
+  background: linear-gradient(-45deg, #fbfbf9, #f2f7f4, #faf6f0, #f1f5f9, #faf7f3);
+  background-size: 400% 400%;
+  animation: gradientAnimation 24s ease infinite;
+}
+
+/* Glowing text gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #78350f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #059669 0%, #047857 50%, #064e3b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-header {
+  background: linear-gradient(135deg, rgba(240, 253, 244, 0.85) 0%, rgba(248, 250, 252, 0.85) 100%);
+}
+
+/* Print and scroll tweaks */
+@media print {
+  #main-header, footer, #theme-toggler, #lang-selector, #stats-grid, #notif-bell, button {
+    display: none !important;
+  }
+  body, .class-print-full {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* PRESERVE TABLE FORMATTING & COLORS FOR MS OFFICE / INPAGE URDU PASTES     */
+/* -------------------------------------------------------------------------- */
+.prose table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 1.5rem 0 !important;
+}
+
+/* Fallback visible borders for pasted tables unless explicitly styled otherwise */
+.prose td, .prose th {
+  border: 1px solid rgba(163, 163, 163, 0.45);
+  padding: 0.6rem 0.9rem !important;
+  min-width: 1.5em;
+}
+
+.dark .prose td, .dark .prose th {
+  border-color: rgba(82, 82, 82, 0.6);
+}
+
+/* Ensure inline styles for background colors, text colors, and borders on pasted tables and custom formats override prose default styles */
+.prose table[style], .prose tr[style], .prose td[style], .prose th[style], .prose p[style], .prose span[style], .prose div[style], .prose mark[style] {
+  border-color: revert !important;
+  border-width: revert !important;
+  border-style: revert !important;
+  font-family: revert !important;
+  color: revert !important;
+  background-color: revert !important;
+}
+
+/* Elegant styled highlights for the editor and viewer */
+.prose mark {
+  color: #111827 !important;
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.25rem;
+  font-weight: 500;
+}
+
+.dark .prose mark {
+  color: #ffffff !important;
+}
+
+/* Support standard attributes like bgcolor and border attributes */
+.prose td[bgcolor], .prose th[bgcolor], .prose table[bgcolor], .prose tr[bgcolor] {
+  background-color: revert !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PREMIUM STYLES FOR CONTENT IMAGES                                        */
+/* -------------------------------------------------------------------------- */
+.prose img {
+  display: block;
+  margin: 2rem auto !important;
+  max-width: 90% !important;
+  height: auto !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.prose img:hover {
+  transform: scale(1.025);
+  box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.12), 0 15px 15px -5px rgba(0, 0, 0, 0.07) !important;
+}
+
+.dark .prose img {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 10px 10px -5px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PREMIUM STYLES FOR LINKS (ANCHORS) IN CONTENT                              */
+/* -------------------------------------------------------------------------- */
+.prose a, .html-content-container a {
+  color: #059669 !important; /* Elegant Emerald Green */
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.prose a:hover, .html-content-container a:hover {
+  color: #047857 !important; /* Darker Emerald on Hover */
+  transform: translateY(-1px);
+  text-shadow: 0 1px 2px rgba(16, 185, 129, 0.1) !important;
+}
+
+.dark .prose a, .dark .html-content-container a {
+  color: #34d399 !important; /* Vibrant Emerald in Dark Mode */
+}
+
+.dark .prose a:hover, .dark .html-content-container a:hover {
+  color: #6ee7b7 !important; /* Light Mint on Hover in Dark Mode */
+  text-shadow: 0 1px 4px rgba(52, 211, 153, 0.2) !important;
+}
+
+
